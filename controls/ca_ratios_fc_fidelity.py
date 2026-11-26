@@ -16,7 +16,8 @@ import pathlib, re, subprocess, sys
 
 PIN = "ea8e3e198ded6fc73efb7f5653b74b28ac4ae1a8"
 HERE = pathlib.Path(__file__).resolve().parent.parent
-OURS = [HERE / "CARatiosFC" / "Defs.lean", HERE / "CARatiosFC" / "Maximizers.lean"]  # R3: theorem file added
+OURS = [HERE / "CARatiosFC" / "Defs.lean", HERE / "CARatiosFC" / "Maximizers.lean",  # R3: theorem file added
+        HERE / "CARatiosFC" / "Ratio.lean"]  # R4: ratio theorem file added
 FC_CA = "FormalConjectures/Wikipedia/ColossallyAbundantNumber.lean"
 
 ITEMS = [  # (name, keyword, statement_only, mutation (old, new) inside our item)
@@ -27,6 +28,8 @@ ITEMS = [  # (name, keyword, statement_only, mutation (old, new) inside our item
      ("k < n", "k ≤ n")),
     ("encard_colossallyAbundant_maximizers_le_four", "theorem encard_colossallyAbundant_maximizers_le_four", True,
      ("≤ 4", "≤ 5")),
+    ("alaoglu_erdos_prime_or_semiprime_ratio", "theorem alaoglu_erdos_prime_or_semiprime_ratio", True,
+     ("p ≠ q", "p = q")),
     ("sigma_scope", "open scoped ArithmeticFunction.sigma", False, ("sigma", "sigmaX")),
 ]
 

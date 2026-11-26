@@ -26,3 +26,12 @@
 #print axioms CARatiosFC.gEps_lt_one_of_two
 #print axioms CARatiosFC.gEps_lt_gEps_two
 #print axioms CARatiosFC.encard_colossallyAbundant_maximizers_le_four
+#print axioms CARatiosFC.crit_strictAnti
+#print axioms CARatiosFC.delta_crit_mul
+#print axioms CARatiosFC.lt_topExp_iff
+#print axioms CARatiosFC.topExp_anti
+#print axioms CARatiosFC.tie_of_eq_crit
+#print axioms CARatiosFC.isLeastMax_of_AE
+#print axioms CARatiosFC.AE_of_isLeastMax
+#print axioms CARatiosFC.exists_isLeastMax
+#print axioms CARatiosFC.alaoglu_erdos_prime_or_semiprime_ratio
