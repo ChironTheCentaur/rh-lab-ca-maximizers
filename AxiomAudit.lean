@@ -1,4 +1,9 @@
-import ColossallyAbundantMaximizers
+module
+
+public import ColossallyAbundantMaximizers
+
+
+@[expose] public section
 
 #print axioms SixExponentials.six_exponentials
 #print axioms CARatiosFC.int_log_rel_first

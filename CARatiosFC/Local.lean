@@ -1,5 +1,9 @@
-import Mathlib
-import CARatiosFC.SixExpPrimes
+module
+
+public import Mathlib
+public import CARatiosFC.SixExpPrimes
+
+
 
 /-!
 # R2: structure of the maximizers of `σ(n)/n^(1+ε)` for a fixed `ε > 0`
@@ -20,6 +24,8 @@ Write `g ε n = σ(n) / n^(1+ε)` (`gEps`). This file proves, unconditionally an
 
 The mathematics is Alaoglu–Erdős (1944, §§3–4); the six exponentials theorem is Lang–Ramachandra's.
 -/
+
+@[expose] public section
 
 open scoped ArithmeticFunction.sigma
 open Real

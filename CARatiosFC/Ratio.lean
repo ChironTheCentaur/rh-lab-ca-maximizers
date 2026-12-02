@@ -1,6 +1,10 @@
-import Mathlib
-import CARatiosFC.Defs
-import CARatiosFC.Local
+module
+
+public import Mathlib
+public import CARatiosFC.Defs
+public import CARatiosFC.Local
+
+
 
 /-!
 # R4: formal-conjectures' `alaoglu_erdos_prime_or_semiprime_ratio`
@@ -21,6 +25,8 @@ tie at `p` is exactly `ε = crit p (A_p ε)`.
 The statement of `alaoglu_erdos_prime_or_semiprime_ratio` is formal-conjectures' (commit `ea8e3e19`) verbatim;
 `controls/ca_ratios_fc_fidelity.py` checks it. Unconditional, standard axioms.
 -/
+
+@[expose] public section
 
 open scoped ArithmeticFunction.sigma
 

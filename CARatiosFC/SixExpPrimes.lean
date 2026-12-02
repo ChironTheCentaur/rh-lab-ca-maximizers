@@ -1,5 +1,9 @@
-import Mathlib
-import SixExponentials
+module
+
+public import Mathlib
+public import SixExponentials
+
+
 
 /-!
 # Three primes cannot share a non-integral rational-valued exponent (six exponentials)
@@ -15,6 +19,8 @@ used by Alaoglu and Erdős (1944, p. 455, there credited to Siegel for prime bas
 
 The six exponentials theorem is used as vendored from carlok/six-exponentials-lean (see `vendor/SOURCE.txt`).
 -/
+
+@[expose] public section
 
 open Real
 

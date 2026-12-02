@@ -1,5 +1,9 @@
-import Mathlib
-import CARatiosFC.Local
+module
+
+public import Mathlib
+public import CARatiosFC.Local
+
+
 
 /-!
 # R3: formal-conjectures' `encard_colossallyAbundant_maximizers_le_four`
@@ -15,6 +19,8 @@ Write `M₂` for FC's set `{n > 1 | ∀ k > 1, g ε k ≤ g ε n}`. Since `g ε 
 The statement of `encard_colossallyAbundant_maximizers_le_four` is formal-conjectures' (commit `ea8e3e19`) verbatim;
 `controls/ca_ratios_fc_fidelity.py` checks it. Unconditional, standard axioms.
 -/
+
+@[expose] public section
 
 open scoped ArithmeticFunction.sigma
 

@@ -1,0 +1,114 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: v0.4
+project:
+  name: Alaoglu–Erdős Theorems on Colossally Abundant Numbers and the Six Exponentials Theorem
+  description: 'Complete Lean 4 / Mathlib formalization of the three unconditional solved theorems on
+    colossally abundant numbers in google-deepmind/formal-conjectures (FormalConjectures/Wikipedia/ColossallyAbundantNumber.lean):
+    (1) there are infinitely many colossally abundant numbers (Alaoglu–Erdős 1944); (2) consecutive Alaoglu–Erdős
+    colossally abundant numbers have ratio equal to a prime or a product of two distinct primes; and (3)
+    for every ε > 0, at most four integers n > 1 simultaneously maximize σ₁(n) / n^(1+ε). Results (2)
+    and (3) are proved from a self-contained Lean 4 formalization of the Six Exponentials Theorem (Lang
+    1966, Ramachandra 1968, Siegel in Alaoglu–Erdős 1944) included in the SixExponentials library.'
+  authors:
+  - Skyler Niedzielski
+  license: Apache-2.0
+  responsible_maintainers:
+  - Skyler Niedzielski
+classification:
+  arxiv:
+  - math.NT
+  msc2020:
+  - 11A25
+  - 11J81
+sources:
+- title: On highly composite and similar numbers
+  authors:
+  - Leonidas Alaoglu
+  - Paul Erdős
+  type: paper
+  location: Trans. Amer. Math. Soc. 56 (1944), 448-469
+  relationship: formalizes
+  author_endorsement: n/a
+  note: Establishes infinitude, prime-or-semiprime consecutive ratios, and the bound of at most four maximizers
+    via Siegel's six-exponentials argument.
+- title: Introduction to Transcendental Numbers
+  authors:
+  - Serge Lang
+  type: book
+  location: Addison-Wesley, Reading, Mass. (1966)
+  relationship: background
+  author_endorsement: n/a
+  note: Six Exponentials Theorem formalized in SixExponentials/ using Siegel's lemma, exponential polynomial
+    grids, and Cauchy estimates.
+- title: Contributions to the theory of transcendental numbers I, II
+  authors:
+  - K. Ramachandra
+  type: paper
+  location: Acta Arith. 14 (1968), 65-72, 73-88
+  relationship: background
+  author_endorsement: n/a
+  note: Independent proof of the Six Exponentials Theorem.
+- title: Répartition des nombres superabondants
+  authors:
+  - Paul Erdős
+  - Jean-Louis Nicolas
+  type: paper
+  location: Bull. Soc. Math. France 103 (1975), 65-90
+  relationship: formalizes
+  author_endorsement: not-contacted
+  note: Studies multiplicities of colossally abundant maximizers at a given exponent ε > 0.
+completeness:
+  scope: partial
+  note: Formalizes all three solved theorems in FormalConjectures/Wikipedia/ColossallyAbundantNumber.lean
+    together with a full proof of the Six Exponentials Theorem. The two open conjectures (exact prime
+    ratio and four exponentials / rational prime powers) are open problems and not claimed.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: []
+automation:
+  methods:
+  - method: agent
+    models:
+    - Claude Opus
+    - Gemini
+    framework: Antigravity agentic Lean 4 workflow
+    tool_setup: Human-directed AI proof-engineering workflow using Lean 4.35.0, Mathlib, verbatim statement-matching
+      audits against google-deepmind/formal-conjectures, and local axiom audits.
+    cost:
+      wall_time: not tracked
+      spend_usd: subscription-based
+      hardware: local machine
+    prompting_notes: Formalized a standalone proof of the Six Exponentials Theorem (Siegel's lemma, Liouville
+      house bounds, Cauchy zero estimates, descent) and applied it to critical exponents log_p(p + 1/σ(p^a))
+      of colossally abundant maximizers, combined with the unboundedness of σ₁(n)/n for infinitude.
+  spend_usd: subscription-based
+  notes: Directed and maintained by Skyler Niedzielski using AI coding agents for proof search and Lean
+    formalization, with automated statement-fidelity and axiom checks.
+fidelity:
+  divergences: None relative to FormalConjectures/Wikipedia/ColossallyAbundantNumber.lean; all three definitions
+    and three theorem statements match verbatim.
+review:
+  status: self-assessed
+  reviewers:
+  - Skyler Niedzielski
+  notes: 'All target theorems were checked verbatim against google-deepmind/formal-conjectures, compiled
+    cleanly under Lean 4.35.0, and audited with #print axioms.'
+alignment:
+  namespace: ColossallyAbundantNumber
+  statements:
+  - source: Alaoglu–Erdős (1944), infinitude of colossally abundant numbers
+    lean: ColossallyAbundantNumber.infinite_colossallyAbundant
+    module: Palomar.Solution
+    status: proved
+    note: Delegates to CAInfiniteFC.infinite_colossallyAbundant.
+  - source: Alaoglu–Erdős (1944, p. 455), prime-or-semiprime consecutive ratio
+    lean: ColossallyAbundantNumber.alaoglu_erdos_prime_or_semiprime_ratio
+    module: Palomar.Solution
+    status: proved
+    note: Delegates to CARatiosFC.alaoglu_erdos_prime_or_semiprime_ratio using SixExponentials.
+  - source: Alaoglu–Erdős (1944) / Erdős–Nicolas (1975), at most four maximizers per ε > 0
+    lean: ColossallyAbundantNumber.encard_colossallyAbundant_maximizers_le_four
+    module: Palomar.Solution
+    status: proved
+    note: Delegates to CARatiosFC.encard_colossallyAbundant_maximizers_le_four using SixExponentials.
+acknowledgements: Built on Lean 4, Mathlib, and problem statements from google-deepmind/formal-conjectures.

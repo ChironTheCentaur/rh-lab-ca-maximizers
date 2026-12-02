@@ -1,1 +1,4 @@
-import CARatiosFC
+module
+
+public import CARatiosFC
+

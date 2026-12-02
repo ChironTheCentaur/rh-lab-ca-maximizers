@@ -1,0 +1,16 @@
+{
+  "challenge_module": "Palomar.Challenge",
+  "solution_module": "Palomar.Solution",
+  "theorem_names": [
+    "ColossallyAbundantNumber.infinite_colossallyAbundant",
+    "ColossallyAbundantNumber.alaoglu_erdos_prime_or_semiprime_ratio",
+    "ColossallyAbundantNumber.encard_colossallyAbundant_maximizers_le_four"
+  ],
+  "definition_names": [],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ],
+  "enable_nanoda": true
+}

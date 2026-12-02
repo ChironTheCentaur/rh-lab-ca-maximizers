@@ -1,4 +1,8 @@
-import Mathlib
+module
+
+public import Mathlib
+
+
 
 /-!
 # formal-conjectures definitions, copied verbatim
@@ -8,6 +12,8 @@ The four definitions below are copied byte for byte (bodies; docstrings shortene
 Authors). formal-conjectures is on another Lean toolchain and cannot be imported here.
 `controls/ca_ratios_fc_fidelity.py` checks the copies against that commit.
 -/
+
+@[expose] public section
 
 open scoped ArithmeticFunction.sigma
 
