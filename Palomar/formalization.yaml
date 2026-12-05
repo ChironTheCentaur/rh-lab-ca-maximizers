@@ -3,12 +3,15 @@ version: v0.4
 project:
   name: Alaoglu–Erdős Theorems on Colossally Abundant Numbers and the Six Exponentials Theorem
   description: 'Complete Lean 4 / Mathlib formalization of the three unconditional solved theorems on
-    colossally abundant numbers in google-deepmind/formal-conjectures (FormalConjectures/Wikipedia/ColossallyAbundantNumber.lean):
-    (1) there are infinitely many colossally abundant numbers (Alaoglu–Erdős 1944); (2) consecutive Alaoglu–Erdős
-    colossally abundant numbers have ratio equal to a prime or a product of two distinct primes; and (3)
-    for every ε > 0, at most four integers n > 1 simultaneously maximize σ₁(n) / n^(1+ε). Results (2)
-    and (3) are proved from a self-contained Lean 4 formalization of the Six Exponentials Theorem (Lang
-    1966, Ramachandra 1968, Siegel in Alaoglu–Erdős 1944) included in the SixExponentials library.'
+    colossally abundant numbers in google-deepmind/formal-conjectures (FormalConjectures/Wikipedia/ColossallyAbundantNumber.lean,
+    commit ea8e3e198ded6fc73efb7f5653b74b28ac4ae1a8): (1) there are infinitely many colossally abundant
+    numbers (Alaoglu–Erdős 1944); (2) consecutive Alaoglu–Erdős colossally abundant numbers have ratio
+    equal to a prime or a product of two distinct primes; and (3) for every ε > 0, at most four integers
+    n > 1 simultaneously maximize σ₁(n) / n^(1+ε). Results (2) and (3) build on Carlo Perassi''s Lean
+    4 formalization of the Six Exponentials Theorem (carlok/six-exponentials-lean, commit b42d65be65fc4e4a7cea3ba965aabea8f1df8028,
+    Apache-2.0, reused unmodified under SixExponentials/), while this project contributes the colossally
+    abundant maximizer classification, prime-tie reduction, infinitude proof, and verbatim Formal Conjectures
+    statement bridges in CAInfiniteFC/, CARatiosFC/, and LeanClassics/.'
   authors:
   - Skyler Niedzielski
   license: Apache-2.0
@@ -78,21 +81,24 @@ automation:
       wall_time: not tracked
       spend_usd: subscription-based
       hardware: local machine
-    prompting_notes: Formalized a standalone proof of the Six Exponentials Theorem (Siegel's lemma, Liouville
-      house bounds, Cauchy zero estimates, descent) and applied it to critical exponents log_p(p + 1/σ(p^a))
-      of colossally abundant maximizers, combined with the unboundedness of σ₁(n)/n for infinitude.
+    prompting_notes: 'Reused Carlo Perassi''s unmodified Six Exponentials Theorem formalization (carlok/six-exponentials-lean)
+      and authored the colossally abundant number proofs in CAInfiniteFC/, CARatiosFC/, and LeanClassics/:
+      multiplicative per-prime maximizer analysis, critical-exponent tie reduction to Six Exponentials
+      on (1, ε) and (log p, log q, log r), and infinitude from unboundedness of σ₁(n)/n.'
   spend_usd: subscription-based
-  notes: Directed and maintained by Skyler Niedzielski using AI coding agents for proof search and Lean
-    formalization, with automated statement-fidelity and axiom checks.
+  notes: Directed and maintained by Skyler Niedzielski using AI coding agents for the colossally abundant
+    number proofs (CAInfiniteFC/, CARatiosFC/, LeanClassics/), reusing Carlo Perassi's carlok/six-exponentials-lean
+    verbatim for the Six Exponentials Theorem.
 fidelity:
-  divergences: None relative to FormalConjectures/Wikipedia/ColossallyAbundantNumber.lean; all three definitions
-    and three theorem statements match verbatim.
+  divergences: None relative to FormalConjectures/Wikipedia/ColossallyAbundantNumber.lean at commit ea8e3e198ded6fc73efb7f5653b74b28ac4ae1a8;
+    all definitions and all three theorem statements match verbatim.
 review:
   status: self-assessed
   reviewers:
   - Skyler Niedzielski
-  notes: 'All target theorems were checked verbatim against google-deepmind/formal-conjectures, compiled
-    cleanly under Lean 4.35.0, and audited with #print axioms.'
+  notes: 'All three target theorems were checked verbatim against google-deepmind/formal-conjectures at
+    commit ea8e3e198ded6fc73efb7f5653b74b28ac4ae1a8, compiled cleanly under Lean 4.35.0, and audited with
+    #print axioms.'
 alignment:
   namespace: ColossallyAbundantNumber
   statements:
@@ -111,4 +117,13 @@ alignment:
     module: Palomar.Solution
     status: proved
     note: Delegates to CARatiosFC.encard_colossallyAbundant_maximizers_le_four using SixExponentials.
-acknowledgements: Built on Lean 4, Mathlib, and problem statements from google-deepmind/formal-conjectures.
+acknowledgements: Built on Lean 4, Mathlib, Carlo Perassi's Six Exponentials formalization (carlok/six-exponentials-lean,
+  Apache-2.0), and problem statements from google-deepmind/formal-conjectures.
+related_formalizations:
+- id: https://github.com/google-deepmind/formal-conjectures/blob/ea8e3e198ded6fc73efb7f5653b74b28ac4ae1a8/FormalConjectures/Wikipedia/ColossallyAbundantNumber.lean
+  relationship: builds-on
+  note: Reproduces the four colossally-abundant definitions and all three solved theorem statements verbatim.
+- id: https://github.com/carlok/six-exponentials-lean/tree/b42d65be65fc4e4a7cea3ba965aabea8f1df8028
+  relationship: builds-on
+  note: Carlo Perassi's Lean 4 formalization of the Six Exponentials Theorem (Apache-2.0), copied byte
+    for byte into SixExponentials.lean and SixExponentials/Basic/*.lean and invoked by CARatiosFC/.
